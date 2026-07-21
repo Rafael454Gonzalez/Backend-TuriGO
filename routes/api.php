@@ -71,7 +71,7 @@ Route::middleware('auth:sanctum')->group(function () {
 });
 
 // ─── ADMIN ─────────────────────────────────────────────────────────
-Route::prefix('admin')->middleware(['auth:sanctum'])->group(function () {
+Route::prefix('admin')->middleware(['auth:sanctum', 'role:admin'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index']);
 
     // Contenido existente

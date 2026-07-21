@@ -1,0 +1,703 @@
+{
+  "info": {
+    "name": "TuriGo API",
+    "description": "Colección de endpoints para la aplicación TuriGo - Turismo local ecuatoriano",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/auth/login",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"correo\": \"admin@turigo.com\",\n  \"password\": \"Admin123!\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/auth/register",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombres\": \"Usuario Prueba\",\n  \"usuario\": \"testuser\",\n  \"correo\": \"test@example.com\",\n  \"telefono\": \"0999999999\",\n  \"password\": \"Test12345\",\n  \"password_confirmation\": \"Test12345\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Check Username",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/auth/check-username",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuario\": \"admin\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Check Email",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/auth/check-email",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"correo\": \"admin@turigo.com\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/auth/logout",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{token}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ]
+          }
+        },
+        {
+          "name": "Get Profile",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/auth/perfil",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}]
+          }
+        },
+        {
+          "name": "Update Profile",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/api/auth/perfil",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{token}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombres\": \"Nombre Actualizado\",\n  \"telefono\": \"0988888888\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Turismo (Público)",
+      "item": [
+        {
+          "name": "Listar Categorías",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/turismo/categorias"
+          }
+        },
+        {
+          "name": "Listar Zonas",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/turismo/zonas"
+          }
+        },
+        {
+          "name": "Listar Hoteles",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/turismo/hoteles"
+          }
+        },
+        {
+          "name": "Listar Restaurantes",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/turismo/restaurantes"
+          }
+        },
+        {
+          "name": "Detalle Lugar",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/turismo/lugares/1"
+          }
+        },
+        {
+          "name": "Clima",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/turismo/clima?lat=-0.9677&lng=-80.7089"
+          }
+        },
+        {
+          "name": "Ruta",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/turismo/ruta?origin_lat=-0.9677&origin_lng=-80.7089&dest_lat=-1.0500&dest_lng=-80.4500"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Turismo (Auth)",
+      "item": [
+        {
+          "name": "Agregar Comentario",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/turismo/lugares/1/comentarios",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{token}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"comentario\": \"Excelente lugar para visitar en familia\",\n  \"rating\": 5\n}"
+            }
+          }
+        },
+        {
+          "name": "Listar Comentarios",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/turismo/lugares/1/comentarios",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Favoritos",
+      "item": [
+        {
+          "name": "Listar Favoritos",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/favoritos",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}]
+          }
+        },
+        {
+          "name": "Toggle Favorito",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/favoritos/1/toggle",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}]
+          }
+        },
+        {
+          "name": "Check Favorito",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/favoritos/1/check",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin - Dashboard",
+      "item": [
+        {
+          "name": "Dashboard",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/admin/dashboard",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin - Categorías",
+      "item": [
+        {
+          "name": "Listar Categorías",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/admin/categorias",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}]
+          }
+        },
+        {
+          "name": "Crear Categoría",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/admin/categorias",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{token}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Zonas Arqueológicas\",\n  \"tipo\": \"zona\",\n  \"descripcion\": \"Sitios arqueológicos y ruinas históricas\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Ver Categoría",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/admin/categorias/1",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}]
+          }
+        },
+        {
+          "name": "Actualizar Categoría",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/api/admin/categorias/1",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{token}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Zonas Arqueológicas Actualizado\",\n  \"descripcion\": \"Descripción actualizada\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Eliminar Categoría",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/api/admin/categorias/1",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin - Subcategorías",
+      "item": [
+        {
+          "name": "Listar Subcategorías",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/admin/subcategorias",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}]
+          }
+        },
+        {
+          "name": "Crear Subcategoría",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/admin/subcategorias",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{token}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Ruinas Incas\",\n  \"categoria_id\": 1,\n  \"descripcion\": \"Subcategoría de ejemplo\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Eliminar Subcategoría",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/api/admin/subcategorias/1",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin - Lugares",
+      "item": [
+        {
+          "name": "Listar Lugares",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/admin/lugares",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}]
+          }
+        },
+        {
+          "name": "Crear Lugar",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/admin/lugares",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{token}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Mirador El Paraíso\",\n  \"descripcion\": \"Hermoso mirador con vista panorámica\",\n  \"direccion\": \"Vía a la costa km 5\",\n  \"telefono\": \"+593 5 1234567\",\n  \"horario\": \"Lun-Dom 08:00-18:00\",\n  \"tipo\": \"zona\",\n  \"lat\": -0.9500,\n  \"lng\": -80.7000,\n  \"categoria_id\": 1,\n  \"subcategoria_id\": null\n}"
+            }
+          }
+        },
+        {
+          "name": "Ver Lugar",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/admin/lugares/1",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}]
+          }
+        },
+        {
+          "name": "Actualizar Lugar",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/api/admin/lugares/1",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{token}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Mirador El Paraíso (Actualizado)\",\n  \"rating_promedio\": 4.5\n}"
+            }
+          }
+        },
+        {
+          "name": "Toggle Status",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/admin/lugares/1/toggle-status",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}]
+          }
+        },
+        {
+          "name": "Eliminar Lugar",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/api/admin/lugares/1",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin - Comentarios",
+      "item": [
+        {
+          "name": "Comentarios Pendientes",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/admin/comentarios/pendientes",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}]
+          }
+        },
+        {
+          "name": "Aprobar Comentario",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/admin/comentarios/1/aprobar",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}]
+          }
+        },
+        {
+          "name": "Rechazar Comentario",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/admin/comentarios/1/rechazar",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}]
+          }
+        },
+        {
+          "name": "Eliminar Comentario",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/api/admin/comentarios/1",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin - Biblioteca Multimedia",
+      "item": [
+        {
+          "name": "Listar Biblioteca",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/admin/biblioteca",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}]
+          }
+        },
+        {
+          "name": "Crear Recurso",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/admin/biblioteca",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{token}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Icono Mapa\",\n  \"tipo\": \"emoji\",\n  \"valor\": \"📍\",\n  \"tags\": [\"mapa\", \"ubicacion\", \"icono\"]\n}"
+            }
+          }
+        },
+        {
+          "name": "Ver Recurso",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/admin/biblioteca/1",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}]
+          }
+        },
+        {
+          "name": "Actualizar Recurso",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/api/admin/biblioteca/1",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{token}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Icono Mapa Actualizado\",\n  \"orden\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "Toggle Activo",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/admin/biblioteca/1/toggle",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}]
+          }
+        },
+        {
+          "name": "Eliminar Recurso",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/api/admin/biblioteca/1",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin - Configuración",
+      "item": [
+        {
+          "name": "Listar Configuraciones",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/admin/configuracion",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}]
+          }
+        },
+        {
+          "name": "Actualizar Configuraciones",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/api/admin/configuracion",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{token}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"configs\": [\n    {\n      \"id\": 1,\n      \"valor\": \"TuriGo App\"\n    }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "Historial Config",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/admin/configuracion/1/historial",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}]
+          }
+        },
+        {
+          "name": "Restaurar Versión",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/admin/configuracion/1/restaurar",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}]
+          }
+        },
+        {
+          "name": "Exportar Configuración",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/admin/configuracion/exportar",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin - Apariencia",
+      "item": [
+        {
+          "name": "Actualizar Branding",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/api/admin/apariencia/branding",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{token}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"configs\": [\n    {\n      \"clave\": \"app_name\",\n      \"valor\": \"TuriGo\",\n      \"tipo\": \"texto\"\n    },\n    {\n      \"clave\": \"slogan\",\n      \"valor\": \"Descubre Ecuador\",\n      \"tipo\": \"texto\"\n    }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "Actualizar Tema",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/api/admin/apariencia/tema",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{token}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"configs\": [\n    {\n      \"clave\": \"color_primario\",\n      \"valor\": \"#2563EB\",\n      \"tipo\": \"color\"\n    }\n  ]\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin - Media Morph",
+      "item": [
+        {
+          "name": "Asociar Multimedia",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/admin/media/asociar",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{token}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"multimedia_id\": 1,\n  \"model_type\": \"App\\\\Models\\\\Categoria\",\n  \"model_id\": 1,\n  \"role\": \"icono\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Desasociar Multimedia",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/api/admin/media/desasociar",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{token}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"multimedia_id\": 1,\n  \"model_type\": \"App\\\\Models\\\\Categoria\",\n  \"model_id\": 1,\n  \"role\": \"icono\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin - Upload",
+      "item": [
+        {
+          "name": "Subir Archivo",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/admin/upload",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {"key": "file", "type": "file", "src": ""}
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Públicos - Biblioteca",
+      "item": [
+        {
+          "name": "Biblioteca Pública",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/biblioteca"
+          }
+        },
+        {
+          "name": "Biblioteca por Tipo",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/biblioteca/por-tipo/imagen"
+          }
+        },
+        {
+          "name": "Biblioteca por Tag",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/biblioteca/por-tag/icono"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Públicos - Configuración",
+      "item": [
+        {
+          "name": "Config por Grupo",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/configuracion/grupo/branding"
+          }
+        },
+        {
+          "name": "Config por Clave",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/configuracion/app_name"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Públicos - Apariencia",
+      "item": [
+        {
+          "name": "Apariencia Completa",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/apariencia"
+          }
+        },
+        {
+          "name": "Apariencia por Pantalla",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/apariencia/pantalla/login"
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}
