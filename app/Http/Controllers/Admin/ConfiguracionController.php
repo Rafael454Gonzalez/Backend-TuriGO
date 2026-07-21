@@ -37,6 +37,18 @@ class ConfiguracionController extends Controller
         return $this->success(ConfiguracionResource::collection($resultados), 'Configuraciones actualizadas exitosamente');
     }
 
+    public function actualizarGrupo(Request $request, string $grupo)
+    {
+        $validated = $request->validate([
+            'branding' => 'sometimes|array',
+            'tema' => 'sometimes|array',
+        ]);
+
+        $configs = $validated[$grupo] ?? $validated;
+        $resultados = $this->configuracionService->actualizarGrupo($grupo, $configs);
+        return $this->success($resultados, "{$grupo} actualizado exitosamente");
+    }
+
     public function historial(int $id)
     {
         $historial = $this->configuracionService->obtenerHistorial($id);

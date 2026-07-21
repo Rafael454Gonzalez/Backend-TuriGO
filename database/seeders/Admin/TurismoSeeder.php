@@ -9,7 +9,7 @@
  * Responsabilidad:
  * - Insertar categorías principales (Zonas, Hoteles, Restaurantes).
  * - Insertar subcategorías representativas (Playas, Montañas, etc.).
- * - Insertar lugares de ejemplo con coordenadas y ratings simulados.
+ * - Insertar lugares de ejemplo con coordenadas reales.
  *
  * Tablas que modifica:
  * - `categorias`, `subcategorias`, `lugares`
@@ -51,21 +51,69 @@ class TurismoSeeder extends Seeder
             'tipo' => 'zona',
             'categoria_id' => $zonas->id,
             'subcategoria_id' => $playas->id,
-            'lat' => -0.9677,
-            'lng' => -80.7089,
-            'rating_promedio' => 4.5,
+            'lat' => -0.9378,
+            'lng' => -80.7277,
+            'rating_promedio' => 0,
             'activo' => true,
         ]);
 
         Lugar::create([
             'nombre' => 'Hotel Manta Real',
-            'descripcion' => 'Hotel de lujo con vista al mar.',
+            'descripcion' => 'Hotel de lujo con vista al mar y piscina infinita.',
             'tipo' => 'hotel',
             'categoria_id' => $hoteles->id,
             'subcategoria_id' => $lujo->id,
-            'lat' => -0.9677,
-            'lng' => -80.7089,
-            'rating_promedio' => 4.8,
+            'lat' => -0.9420,
+            'lng' => -80.7260,
+            'direccion' => 'Av. Malecón 123, Manta',
+            'telefono' => '+593 5 262 1234',
+            'horario' => '24 horas',
+            'rating_promedio' => 0,
+            'activo' => true,
+        ]);
+
+        Lugar::create([
+            'nombre' => 'Hotel Bahía del Pacífico',
+            'descripcion' => 'Hotel boutique con vista panorámica al océano.',
+            'tipo' => 'hotel',
+            'categoria_id' => $hoteles->id,
+            'subcategoria_id' => $lujo->id,
+            'lat' => -0.9350,
+            'lng' => -80.7300,
+            'direccion' => 'Av. del Mar 789, Manta',
+            'telefono' => '+593 5 262 9012',
+            'horario' => '24 horas',
+            'rating_promedio' => 0,
+            'activo' => true,
+        ]);
+
+        Lugar::create([
+            'nombre' => 'Hostal El Puerto',
+            'descripcion' => 'Hospedaje económico frente al puerto de Manta.',
+            'tipo' => 'hotel',
+            'categoria_id' => $hoteles->id,
+            'subcategoria_id' => $economico->id,
+            'lat' => -0.9550,
+            'lng' => -80.7180,
+            'direccion' => 'Calle Puerto 456, Manta',
+            'telefono' => '+593 5 262 5678',
+            'horario' => '24 horas',
+            'rating_promedio' => 0,
+            'activo' => true,
+        ]);
+
+        Lugar::create([
+            'nombre' => 'Residencial Costa Azul',
+            'descripcion' => 'Hospedaje cómodo y accesible cerca de la playa.',
+            'tipo' => 'hotel',
+            'categoria_id' => $hoteles->id,
+            'subcategoria_id' => $economico->id,
+            'lat' => -0.9480,
+            'lng' => -80.7220,
+            'direccion' => 'Costa Azul 321, Manta',
+            'telefono' => '+593 5 262 3456',
+            'horario' => '24 horas',
+            'rating_promedio' => 0,
             'activo' => true,
         ]);
 
@@ -75,9 +123,12 @@ class TurismoSeeder extends Seeder
             'tipo' => 'restaurante',
             'categoria_id' => $restaurantes->id,
             'subcategoria_id' => $mariscos->id,
-            'lat' => -0.9677,
-            'lng' => -80.7089,
-            'rating_promedio' => 4.3,
+            'lat' => -0.9500,
+            'lng' => -80.7120,
+            'direccion' => 'Malecón de Manta',
+            'telefono' => '+593 5 262 7890',
+            'horario' => '12:00 - 22:00',
+            'rating_promedio' => 0,
             'activo' => true,
         ]);
     }

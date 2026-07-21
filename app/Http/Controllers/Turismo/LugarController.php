@@ -43,6 +43,7 @@ use App\Services\Turismo\LugarService;
 use App\Services\Turismo\ClimaService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Http;
 
 class LugarController extends Controller
 {
@@ -114,6 +115,56 @@ class LugarController extends Controller
         return $this->success(
             ComentarioResource::collection($lugar->comentarios)
         );
+    }
+
+    public function ruta(Request $request): JsonResponse
+    {
+        $request->validate([
+            'origin_lat' => 'required|numeric',
+            'origin_lng' => 'required|numeric',
+            'dest_lat' => 'required|numeric',
+            'dest_lng' => 'required|numeric',
+        ]);
+
+        $origLat = $request->float('origin_lat');
+        $origLng = $request->float('origin_lng');
+        $destLat = $request->float('dest_lat');
+        $destLng = $request->float('dest_lng');
+
+        try {
+            $coordsStr = "{$origLng},{$origLat};{$destLng},{$destLat}";
+            $url = "https://router.project-osrm.org/route/v1/driving/{$coordsStr}?geometries=geojson&overview=full";
+
+            $ch = curl_init();
+            curl_setopt_array($ch, [
+                CURLOPT_URL => $url,
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_SSL_VERIFYPEER => false,
+                CURLOPT_TIMEOUT => 10,
+            ]);
+            $body = curl_exec($ch);
+            $httpCode = curl_errno($ch) ? 0 : curl_getinfo($ch, CURLINFO_HTTP_CODE);
+            $error = curl_error($ch);
+            $info = curl_getinfo($ch);
+            curl_close($ch);
+
+            if ($httpCode !== 200) {
+                return $this->error('No se pudo calcular la ruta', 422);
+            }
+
+            $data = json_decode($body, true);
+            if (($data['code'] ?? '') !== 'Ok' || empty($data['routes'])) {
+                return $this->error('No se pudo calcular la ruta. Código: ' . ($data['code'] ?? 'N/A'), 422);
+            }
+
+            return $this->success([
+                'coordinates' => $data['routes'][0]['geometry']['coordinates'],
+                'distance' => $data['routes'][0]['distance'],
+                'duration' => $data['routes'][0]['duration'],
+            ]);
+        } catch (\Exception $e) {
+            return $this->error('Error al obtener ruta: ' . $e->getMessage(), 500);
+        }
     }
 
     public function agregarComentario(Request $request, int $lugarId): JsonResponse

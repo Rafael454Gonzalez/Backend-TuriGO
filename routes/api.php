@@ -52,6 +52,7 @@ Route::prefix('auth')->group(function () {
 Route::prefix('turismo')->group(function () {
     Route::get('/categorias', [TurismoLugarController::class, 'categorias']);
     Route::get('/clima', [TurismoLugarController::class, 'clima']);
+    Route::get('/ruta', [TurismoLugarController::class, 'ruta']);
     Route::get('/lugares/{id}', [TurismoLugarController::class, 'detalle']);
     Route::get('/{tipo}', [TurismoLugarController::class, 'porTipo'])
         ->whereIn('tipo', ['zonas', 'hoteles', 'restaurantes']);
@@ -92,6 +93,14 @@ Route::prefix('admin')->middleware(['auth:sanctum'])->group(function () {
     Route::delete('/biblioteca/{id}', [BibliotecaMultimediaController::class, 'destroy']);
     Route::post('/biblioteca/{id}/toggle', [BibliotecaMultimediaController::class, 'toggle']);
     Route::post('/biblioteca/upload', [BibliotecaMultimediaController::class, 'upload']);
+
+    // Apariencia / Branding
+    Route::put('/apariencia/branding', function (\Illuminate\Http\Request $req) {
+        return app(\App\Http\Controllers\Admin\ConfiguracionController::class)->actualizarGrupo($req, 'branding');
+    });
+    Route::put('/apariencia/tema', function (\Illuminate\Http\Request $req) {
+        return app(\App\Http\Controllers\Admin\ConfiguracionController::class)->actualizarGrupo($req, 'tema');
+    });
 
     // Configuración
     Route::get('/configuracion', [ConfiguracionController::class, 'index']);

@@ -16,6 +16,30 @@ class ConfiguracionService
             ->get();
     }
 
+    public function actualizarGrupo(string $grupo, array $configs): array
+    {
+        $results = [];
+        foreach ($configs as $clave => $valor) {
+            $config = Configuracion::where('grupo', $grupo)
+                ->where('clave', $clave)
+                ->first();
+
+            if (!$config) continue;
+
+            if (is_array($valor) && isset($valor['id'])) {
+                $config->update([
+                    'recurso_id' => $valor['id'],
+                    'valor' => ['value' => ''],
+                ]);
+            } else {
+                $config->update(['valor' => ['value' => $valor]]);
+            }
+
+            $results[] = $config->fresh();
+        }
+        return $results;
+    }
+
     public function actualizarBatch(array $data): array
     {
         $results = [];
